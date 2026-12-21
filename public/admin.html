@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Blue Bliss Cafe</title>
+  <meta name="description" content="Blue Bliss Cafe Admin Dashboard for managing food categories, menu items, prices, special offers, customers, and orders." />
+  <meta name="keywords" content="Blue Bliss Cafe admin, cafe management dashboard" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/app.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-cream-100 dark:bg-bliss-950 text-slate-800 dark:text-cream-50 min-h-screen flex flex-col transition-colors">
+  <div id="site-header"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Admin Login Gate -->
+    <section id="admin-login-gate" class="hidden max-w-md mx-auto bg-white dark:bg-bliss-900 rounded-3xl p-8 shadow-xl border border-bliss-100 dark:border-bliss-800 my-10">
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-bliss-700 dark:text-bliss-400">Staff Portal</span>
+        <h1 class="text-3xl font-bold text-bliss-900 dark:text-white mt-1">Admin Sign In</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sign in with your administrator credentials to manage Blue Bliss Cafe.</p>
+      </div>
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Admin Email</label>
+          <input id="admin-email" type="email" required value="admin@gmail.com"
+            class="w-full px-4 py-2.5 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm focus:outline-none focus:ring-2 focus:ring-bliss-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Password</label>
+          <input id="admin-password" type="password" required placeholder="••••••••"
+            class="w-full px-4 py-2.5 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm focus:outline-none focus:ring-2 focus:ring-bliss-500" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-bliss-700 hover:bg-bliss-800 text-white font-semibold text-sm transition">
+          Access Admin Dashboard
+        </button>
+      </form>
+    </section>
+
+    <!-- Admin Panel -->
+    <section id="admin-panel" class="hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-bliss-700 dark:text-bliss-400">Management Console</span>
+          <h1 class="text-3xl sm:text-4xl font-bold text-bliss-900 dark:text-white mt-1">Admin Dashboard</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="admin-user-badge" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-bliss-100 dark:bg-bliss-800 text-bliss-800 dark:text-bliss-200"></span>
+          <button onclick="logoutUser()" class="px-4 py-2 rounded-xl border border-bliss-200 dark:border-bliss-700 text-xs font-semibold hover:bg-bliss-50 dark:hover:bg-bliss-900">Logout</button>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div id="admin-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex flex-wrap gap-2 border-b border-bliss-200 dark:border-bliss-800 pb-3" id="admin-tabs">
+        <button data-tab="orders" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-bliss-700 text-white">Orders</button>
+        <button data-tab="products" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-bliss-900 text-slate-700 dark:text-slate-200">Food Items</button>
+        <button data-tab="categories" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-bliss-900 text-slate-700 dark:text-slate-200">Categories</button>
+        <button data-tab="offers" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-bliss-900 text-slate-700 dark:text-slate-200">Offers & Discounts</button>
+        <button data-tab="customers" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-bliss-900 text-slate-700 dark:text-slate-200">Customers</button>
+        <button data-tab="messages" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-bliss-900 text-slate-700 dark:text-slate-200">Messages</button>
+      </div>
+
+      <!-- Tab: Orders -->
+      <div id="tab-orders" class="admin-tab-panel space-y-4"></div>
+
+      <!-- Tab: Products -->
+      <div id="tab-products" class="admin-tab-panel hidden grid lg:grid-cols-3 gap-6 items-start">
+        <div class="bg-white dark:bg-bliss-900 rounded-3xl p-6 border border-bliss-100 dark:border-bliss-800 shadow-sm">
+          <h2 id="prod-form-title" class="text-xl font-bold text-bliss-900 dark:text-white mb-4">Add Food Item</h2>
+          <form id="product-form" class="space-y-3.5">
+            <input type="hidden" id="prod-id" />
+            <div>
+              <label class="block text-xs font-semibold mb-1">Category</label>
+              <select id="prod-category" required class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Item Name</label>
+              <input id="prod-name" type="text" required minlength="2" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Description</label>
+              <textarea id="prod-desc" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm"></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Price ($)</label>
+                <input id="prod-price" type="number" step="0.01" min="0.50" required class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Discount (%)</label>
+                <input id="prod-discount" type="number" min="0" max="90" value="0" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Image URL</label>
+              <input id="prod-image-url" type="text" placeholder="https://... or upload below" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Or Upload Image File</label>
+              <input id="prod-image-file" type="file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-bliss-100 file:text-bliss-800 file:font-semibold" />
+            </div>
+            <div class="flex items-center gap-5 pt-1 text-xs font-semibold">
+              <label class="flex items-center gap-2"><input id="prod-popular" type="checkbox" class="rounded" /> Popular Item</label>
+              <label class="flex items-center gap-2"><input id="prod-available" type="checkbox" checked class="rounded" /> Available</label>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-bliss-700 hover:bg-bliss-800 text-white font-semibold text-sm">Save Item</button>
+              <button type="button" id="prod-reset-btn" class="px-4 py-2.5 rounded-xl bg-cream-200 dark:bg-bliss-800 text-sm font-semibold">Clear</button>
+            </div>
+          </form>
+        </div>
+        <div class="lg:col-span-2 space-y-3" id="admin-products-list"></div>
+      </div>
+
+      <!-- Tab: Categories -->
+      <div id="tab-categories" class="admin-tab-panel hidden grid lg:grid-cols-3 gap-6 items-start">
+        <div class="bg-white dark:bg-bliss-900 rounded-3xl p-6 border border-bliss-100 dark:border-bliss-800 shadow-sm">
+          <h2 id="cat-form-title" class="text-xl font-bold text-bliss-900 dark:text-white mb-4">Add Category</h2>
+          <form id="category-form" class="space-y-3.5">
+            <input type="hidden" id="cat-id" />
+            <div>
+              <label class="block text-xs font-semibold mb-1">Category Name</label>
+              <input id="cat-name" type="text" required minlength="2" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Description</label>
+              <textarea id="cat-desc" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Image URL (optional)</label>
+              <input id="cat-image" type="text" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm" />
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-bliss-700 hover:bg-bliss-800 text-white font-semibold text-sm">Save Category</button>
+              <button type="button" id="cat-reset-btn" class="px-4 py-2.5 rounded-xl bg-cream-200 dark:bg-bliss-800 text-sm font-semibold">Clear</button>
+            </div>
+          </form>
+        </div>
+        <div class="lg:col-span-2 grid sm:grid-cols-2 gap-4" id="admin-categories-list"></div>
+      </div>
+
+      <!-- Tab: Offers -->
+      <div id="tab-offers" class="admin-tab-panel hidden grid lg:grid-cols-3 gap-6 items-start">
+        <div class="bg-white dark:bg-bliss-900 rounded-3xl p-6 border border-bliss-100 dark:border-bliss-800 shadow-sm">
+          <h2 id="offer-form-title" class="text-xl font-bold text-bliss-900 dark:text-white mb-4">Add Special Offer</h2>
+          <form id="offer-form" class="space-y-3.5">
+            <input type="hidden" id="offer-id" />
+            <div>
+              <label class="block text-xs font-semibold mb-1">Offer Title</label>
+              <input id="offer-title" type="text" required minlength="2" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Promo Code</label>
+              <input id="offer-code" type="text" required minlength="3" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm uppercase" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Discount (%)</label>
+                <input id="offer-discount" type="number" min="1" max="90" required class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Min Order ($)</label>
+                <input id="offer-min" type="number" step="0.5" min="0" value="0" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Description</label>
+              <textarea id="offer-desc" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm"></textarea>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-semibold"><input id="offer-active" type="checkbox" checked /> Active Offer</label>
+            <div class="flex gap-2 pt-2">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-bliss-700 hover:bg-bliss-800 text-white font-semibold text-sm">Save Offer</button>
+              <button type="button" id="offer-reset-btn" class="px-4 py-2.5 rounded-xl bg-cream-200 dark:bg-bliss-800 text-sm font-semibold">Clear</button>
+            </div>
+          </form>
+        </div>
+        <div class="lg:col-span-2 grid sm:grid-cols-2 gap-4" id="admin-offers-list"></div>
+      </div>
+
+      <!-- Tab: Customers -->
+      <div id="tab-customers" class="admin-tab-panel hidden"></div>
+
+      <!-- Tab: Messages -->
+      <div id="tab-messages" class="admin-tab-panel hidden space-y-3"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

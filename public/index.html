@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue Bliss Cafe | Artisan Coffee, Pastries & Online Ordering</title>
+  <meta name="description" content="Order handcrafted artisan coffee, cold brews, fresh French pastries, and gourmet sandwiches online from Blue Bliss Cafe with fast Cash on Delivery." />
+  <meta name="keywords" content="Blue Bliss Cafe, artisan coffee, cafe online order, pastries, cold brew, gourmet sandwiches, cash on delivery cafe" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/app.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-cream-100 dark:bg-bliss-950 text-slate-800 dark:text-cream-50 min-h-screen flex flex-col transition-colors">
+  <div id="site-header"></div>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-cream-50 via-bliss-50 to-cream-200 dark:from-bliss-950 dark:via-bliss-900 dark:to-bliss-950 border-b border-bliss-100 dark:border-bliss-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="animate-fade-up space-y-6">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-bliss-100 dark:bg-bliss-800/80 text-bliss-800 dark:text-bliss-200">
+            <span class="w-2 h-2 rounded-full bg-bliss-600 animate-pulse"></span>
+            Freshly Roasted Daily • Cash on Delivery
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-bliss-900 dark:text-white leading-tight">
+            Sip Serenity at <span class="text-bliss-700 dark:text-bliss-400 italic">Blue Bliss Cafe</span>
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+            Discover velvety single-origin espresso, blueberry cloud cold brews, and warm butter croissants delivered straight to your doorstep.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="/menu.html" class="px-7 py-3.5 rounded-2xl bg-bliss-700 hover:bg-bliss-800 text-white font-semibold shadow-lg shadow-bliss-700/25 transition transform hover:-translate-y-0.5">
+              Explore Full Menu
+            </a>
+            <a href="/about.html" class="px-7 py-3.5 rounded-2xl bg-white dark:bg-bliss-900 border border-bliss-200 dark:border-bliss-700 text-bliss-900 dark:text-cream-50 font-semibold hover:bg-bliss-50 dark:hover:bg-bliss-800 transition">
+              Our Story
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-bliss-200/70 dark:border-bliss-800 max-w-md">
+            <div>
+              <p class="text-2xl font-bold text-bliss-800 dark:text-bliss-300">100%</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Arabica Beans</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-bliss-800 dark:text-bliss-300">25 min</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Warm Delivery</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-bliss-800 dark:text-bliss-300">4.9 ★</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Guest Rating</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative animate-fade-up">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-bliss-800">
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80"
+              alt="Freshly brewed artisan lattes and pastries on a cafe table at Blue Bliss Cafe"
+              class="w-full h-[360px] sm:h-[440px] object-cover"
+              onerror="this.src=FALLBACK_IMAGE"
+            />
+          </div>
+          <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-5 bg-white dark:bg-bliss-900 p-4 rounded-2xl shadow-xl border border-bliss-100 dark:border-bliss-700 animate-float">
+            <div class="w-11 h-11 rounded-xl bg-bliss-100 dark:bg-bliss-800 flex items-center justify-center text-xl">☕</div>
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Today's Bestseller</p>
+              <p class="text-sm font-bold text-bliss-900 dark:text-white">Blueberry Cloud Cold Brew</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Offers Banner -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-bliss-700 dark:text-bliss-400">Limited Time</span>
+          <h2 class="text-3xl font-bold text-bliss-900 dark:text-white mt-1">Special Cafe Offers</h2>
+        </div>
+        <a href="/menu.html" class="text-sm font-semibold text-bliss-700 dark:text-bliss-400 hover:underline">Order with promo code →</a>
+      </div>
+      <div id="home-offers" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="col-span-full text-center py-8 text-slate-500">Loading special offers...</div>
+      </div>
+    </section>
+
+    <!-- Popular Food Items -->
+    <section class="bg-white dark:bg-bliss-900/40 border-y border-bliss-100 dark:border-bliss-800/70 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-bliss-700 dark:text-bliss-400">Guest Favorites</span>
+            <h2 class="text-3xl font-bold text-bliss-900 dark:text-white mt-1">Popular Food & Drinks</h2>
+          </div>
+          <a href="/menu.html" class="px-5 py-2.5 rounded-xl bg-bliss-50 dark:bg-bliss-900 text-bliss-700 dark:text-bliss-300 font-semibold text-sm hover:bg-bliss-100 transition">
+            View All Items →
+          </a>
+        </div>
+        <div id="popular-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="col-span-full text-center py-10 text-slate-500">Loading popular items...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid lg:grid-cols-3 gap-10 items-start">
+        <div class="lg:col-span-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-bliss-700 dark:text-bliss-400">Testimonials</span>
+          <h2 class="text-3xl font-bold text-bliss-900 dark:text-white mt-1 mb-8">What Our Guests Say</h2>
+          <div id="home-reviews" class="grid sm:grid-cols-2 gap-5">
+            <div class="col-span-full text-slate-500">Loading reviews...</div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-bliss-900 p-6 sm:p-7 rounded-3xl shadow-sm border border-bliss-100 dark:border-bliss-800">
+          <h3 class="text-xl font-bold text-bliss-900 dark:text-white mb-2">Leave a Review</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Visited or ordered recently? Share your experience!</p>
+          <form id="review-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Your Name</label>
+              <input id="rev-name" type="text" required minlength="2" placeholder="e.g. Jordan Lee"
+                class="w-full px-4 py-2.5 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 focus:outline-none focus:ring-2 focus:ring-bliss-500 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Rating</label>
+              <select id="rev-rating" class="w-full px-4 py-2.5 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 focus:outline-none focus:ring-2 focus:ring-bliss-500 text-sm">
+                <option value="5">★★★★★ (5/5 - Amazing)</option>
+                <option value="4">★★★★☆ (4/5 - Great)</option>
+                <option value="3">★★★☆☆ (3/5 - Good)</option>
+                <option value="2">★★☆☆☆ (2/5 - Fair)</option>
+                <option value="1">★☆☆☆☆ (1/5 - Poor)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Comment</label>
+              <textarea id="rev-comment" rows="3" required minlength="5" placeholder="Tell us about your favorite drink or pastry..."
+                class="w-full px-4 py-2.5 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 focus:outline-none focus:ring-2 focus:ring-bliss-500 text-sm"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-bliss-700 hover:bg-bliss-800 text-white font-semibold text-sm transition">
+              Submit Review
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Blog Preview -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+      <div class="rounded-3xl bg-bliss-900 dark:bg-bliss-900 text-white p-8 sm:p-12 grid md:grid-cols-2 gap-8 items-center shadow-xl">
+        <div class="space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-bliss-300">Visit Us Today</span>
+          <h2 class="text-3xl font-bold">42 Harbor Breeze Ave, Bluewater District</h2>
+          <p class="text-bliss-100/85 text-sm leading-relaxed">
+            Enjoy high-speed Wi-Fi, sunlit cream interiors, and calming blue accents. Open every day from 7:00 AM to 10:00 PM.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="/contact.html" class="px-5 py-2.5 rounded-xl bg-white text-bliss-900 font-semibold text-sm hover:bg-cream-100 transition">Get Directions & Contact</a>
+            <a href="/blog.html" class="px-5 py-2.5 rounded-xl border border-bliss-400/50 text-white font-semibold text-sm hover:bg-bliss-800 transition">Read Cafe Blog</a>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden h-56 border border-bliss-700">
+          <img
+            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80"
+            alt="Cozy interior seating area of Blue Bliss Cafe"
+            class="w-full h-full object-cover"
+            onerror="this.src=FALLBACK_IMAGE"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart | Blue Bliss Cafe</title>
+  <meta name="description" content="Review your Blue Bliss Cafe shopping cart, apply special promo codes, and place your Cash on Delivery order." />
+  <meta name="keywords" content="Blue Bliss Cafe cart, checkout, cash on delivery coffee" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/app.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-cream-100 dark:bg-bliss-950 text-slate-800 dark:text-cream-50 min-h-screen flex flex-col transition-colors">
+  <div id="site-header"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-bliss-700 dark:text-bliss-400">Your Order</span>
+      <h1 class="text-4xl font-bold text-bliss-900 dark:text-white mt-1">Shopping Cart</h1>
+    </div>
+
+    <div id="cart-content" class="grid lg:grid-cols-3 gap-8 items-start">
+      <!-- Items List -->
+      <div class="lg:col-span-2 space-y-4" id="cart-items-list"></div>
+
+      <!-- Checkout Summary -->
+      <div id="checkout-panel" class="bg-white dark:bg-bliss-900 rounded-3xl p-6 sm:p-7 border border-bliss-100 dark:border-bliss-800 shadow-sm space-y-6">
+        <h2 class="text-2xl font-bold text-bliss-900 dark:text-white">Order Summary</h2>
+
+        <!-- Promo Code -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-300 mb-2">Promo / Offer Code</label>
+          <div class="flex gap-2">
+            <input id="promo-code-input" type="text" placeholder="e.g. BLISS15"
+              class="flex-1 px-4 py-2.5 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-bliss-500" />
+            <button id="apply-promo-btn" type="button"
+              class="px-4 py-2.5 rounded-xl bg-bliss-100 dark:bg-bliss-800 text-bliss-800 dark:text-bliss-200 font-semibold text-sm hover:bg-bliss-200 transition">
+              Apply
+            </button>
+          </div>
+          <p id="promo-status" class="text-xs mt-1.5 text-slate-500"></p>
+        </div>
+
+        <!-- Totals -->
+        <div class="space-y-2.5 pt-4 border-t border-bliss-100 dark:border-bliss-800 text-sm">
+          <div class="flex justify-between">
+            <span class="text-slate-600 dark:text-slate-300">Subtotal</span>
+            <span id="summary-subtotal" class="font-semibold">$0.00</span>
+          </div>
+          <div class="flex justify-between text-emerald-600 dark:text-emerald-400">
+            <span>Offer Discount</span>
+            <span id="summary-discount">-$0.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-600 dark:text-slate-300">Delivery Fee</span>
+            <span class="font-semibold text-emerald-600 dark:text-emerald-400">Free</span>
+          </div>
+          <div class="flex justify-between text-lg font-bold text-bliss-900 dark:text-white pt-3 border-t border-bliss-100 dark:border-bliss-800">
+            <span>Total (COD)</span>
+            <span id="summary-total">$0.00</span>
+          </div>
+        </div>
+
+        <!-- Delivery & COD Form -->
+        <form id="checkout-form" class="space-y-4 pt-2 border-t border-bliss-100 dark:border-bliss-800">
+          <div class="p-3.5 rounded-2xl bg-bliss-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-800 flex items-center gap-3">
+            <span class="text-xl">💵</span>
+            <div>
+              <p class="text-xs font-bold text-bliss-900 dark:text-white">Payment: Cash on Delivery</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Pay in cash when your order arrives.</p>
+            </div>
+          </div>
+
+          <div id="auth-warning" class="hidden p-4 rounded-2xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700 text-xs text-amber-900 dark:text-amber-200 space-y-2">
+            <p class="font-semibold">Please sign in or create an account to place your order.</p>
+            <a href="/login.html?redirect=/cart.html" class="inline-block px-4 py-2 rounded-xl bg-bliss-700 text-white font-semibold">Sign In / Register</a>
+          </div>
+
+          <div id="delivery-fields" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Full Name</label>
+              <input id="order-name" type="text" required minlength="2"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm focus:outline-none focus:ring-2 focus:ring-bliss-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Contact Number (10 digits)</label>
+              <input id="order-phone" type="tel" required pattern="\d{10}" maxlength="10" placeholder="9876543210"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm focus:outline-none focus:ring-2 focus:ring-bliss-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Delivery Address</label>
+              <textarea id="order-address" rows="2" required minlength="5"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm focus:outline-none focus:ring-2 focus:ring-bliss-500"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Delivery Notes (optional)</label>
+              <input id="order-notes" type="text" placeholder="Extra napkins, gate code..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 dark:bg-bliss-950 border border-bliss-200 dark:border-bliss-700 text-sm focus:outline-none focus:ring-2 focus:ring-bliss-500" />
+            </div>
+            <button id="place-order-btn" type="submit"
+              class="w-full py-3.5 rounded-2xl bg-bliss-700 hover:bg-bliss-800 text-white font-bold text-sm shadow-lg shadow-bliss-700/20 transition">
+              Place Order (Cash on Delivery)
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/js/cart.js"></script>
+</body>
+</html>
